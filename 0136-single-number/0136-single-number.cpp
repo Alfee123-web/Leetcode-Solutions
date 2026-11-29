@@ -1,10 +1,12 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int ans = 0;
-        for(int num : nums){
-           ans ^= num;
+        sort(nums.begin() , nums.end());
+        for(int i = 1 ;i < nums.size() ; i+=2){
+            if  (  nums[i] != nums[i-1] ){
+                return nums[i-1];
+            }
         }
-        return ans;
+        return nums[nums.size()-1];//odd -> last element
     }
 };
