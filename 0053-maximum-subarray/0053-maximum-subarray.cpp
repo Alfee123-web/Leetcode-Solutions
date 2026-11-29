@@ -1,13 +1,12 @@
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
-        //kadanes algorithm
-        int c = nums[0];
-        int ms = nums[0];
-        for(int i = 1; i < nums.size(); i++){
-            c = max(nums[i] , c + nums[i]);
-            ms = max(ms , c);
+        int currSum = nums[0];
+        int maxSum = nums[0];
+        for (int i = 1; i < nums.size(); i++) {
+            currSum = max(currSum + nums[i], nums[i]);
+            maxSum = max(maxSum, currSum);
         }
-        return ms;
+        return maxSum;
     }
 };
